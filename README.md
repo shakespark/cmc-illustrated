@@ -1,7 +1,7 @@
 # Creating Modern Capitalism · 英文伴读
 
 陪读英文原版 *Creating Modern Capitalism*（Thomas K. McCraw 主编，1997）的静态站，一章一页。
-计划的线上地址是 `https://t.miaowuao.cn/cmc/`（**还没有上线**：没有建仓库、没有部署密钥、没有首页卡片）。
+线上地址 https://t.miaowuao.cn/cmc/ ，仓库 shakespark/cmc-illustrated（2026-10-14 上线）。推送到 main 就由 GitHub Actions 部署。
 
 ## 目录
 
@@ -19,14 +19,11 @@
 
 localStorage 键都带 `cm-` 前缀：`cm-done-N`、`cm-sec-N-节号`、`cm-star-NN-词条`、`cm-note-NN-…`、`cm-theme`。
 
-## 上线前要做的（按 `~/tutorials-deploy/README.md`「新增一个教程」）
+## 上线时做过的（2026-10-14，按 `~/tutorials-deploy/README.md`「新增一个教程」）
 
-1. `git init`，`git config --local user.email shakespark@gmail.com`；复制 `deploy.yml`，把 `__DIR__` 换成 `cmc`。
-2. `gh repo create shakespark/cmc-illustrated --public --homepage https://t.miaowuao.cn/cmc/`，再用 `new-deploy-key.sh cmc shakespark/cmc-illustrated` 配密钥。
-3. 首页卡片：`~/tutorials-home/index.html` 加一个 `.tut`，`data-progress="cm-done-:14"`。
-4. 跨设备同步：把 `cm-` 加进 `~/tutorials-home/sync.js` 的 `PREFIXES` 和 `~/tutorials-deploy/sync/sync_server.py` 的 `KEY_RE`，后者用 `scripts/sync-apply.sh` 更新。`cm.js` 末尾已经有加载 `/_home/sync.js` 的那一行。
-5. 跨书词本：把 `cm` 加进 `~/tutorials-home/words.html` 的 `BOOKS`，改两处匹配前缀的正则（`words.html` 和首页 `index.html`）。词条结构和星标键格式（`cm-star-NN-词条`）已经和其他英文伴读一致。
-6. 回到 `~/tutorials-deploy/README.md` 更新教程表和密钥列表，`PLAYBOOK.md`「各站各自的答案」加一行。
+仓库和部署密钥（服务器 `authorized_keys` 里的 `@cmc` 一行）；首页卡片 `data-progress="cm-done-:14"`；`cm-` 加进 `~/tutorials-home/sync.js` 的 `PREFIXES` 和
+`~/tutorials-deploy/sync/sync_server.py` 的 `KEY_RE`（已用 `sync-apply.sh` 更新）；`cm` 加进 `~/tutorials-home/words.html` 的 `BOOKS` 和两处前缀正则。
+写作和验收的过程记录在 `source/ACCEPTANCE.md`（不入库），任务说明在 `source/BRIEF.md`、`source/FACTCHECK.md`。
 
 ## 重新提取文本
 
